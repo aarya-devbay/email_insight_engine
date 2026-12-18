@@ -13,33 +13,41 @@ model = GLiNER.from_pretrained(
 
 model.eval()
 
+# Keep labels distinct and focused on extractable information.
 ENTITY_LABELS = [
     "person",
     "organization",
-    "company",
     "job title",
-    "product",
-    "competitor",
+    "software product",
+    "software platform",
     "location",
     "date",
-    "price",
-    "currency",
+    "monetary amount",
     "percentage",
     "duration",
     "email address",
     "phone number",
+    "employee count",
+    "number of users",
+    "feature",
+    "software integration",
     "business requirement",
     "business problem"
 ]
 
+CONFIDENCE_THRESHOLD = 0.55
+
 
 def extract_entities(email_text: str):
+
+    if not email_text or not email_text.strip():
+        return []
 
     with torch.inference_mode():
         entities = model.predict_entities(
             email_text,
             ENTITY_LABELS,
-            threshold=0.4
+            threshold=CONFIDENCE_THRESHOLD
         )
 
     results = []
@@ -65,7 +73,11 @@ if __name__ == "__main__":
     from InfoTech Solutions.
 
     However, the proposed price of $5,000 is
-    above our budget. We need implementation
+    above our budget. We have approximately
+    200 employees and 50 users.
+
+    We need Gmail integration and advanced
+    reporting. Implementation must be completed
     within 30 days.
 
     Regards,
@@ -73,4 +85,7 @@ if __name__ == "__main__":
     CTO
     """
 
-    print(extract_entities(sample))
+    results = extract_entities(sample)
+
+    for entity in results:
+        print(entity)
