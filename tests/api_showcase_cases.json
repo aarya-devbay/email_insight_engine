@@ -1,0 +1,87 @@
+{
+  "analyze_email": [
+    {
+      "name": "pricing_inquiry",
+      "method": "POST",
+      "path": "/api/v1/email/analyze",
+      "body": {
+        "email_id": "DEMO_EMAIL_001",
+        "customer_id": "DEMO_CUSTOMER_001",
+        "sender": "rahul@acmecorp.com",
+        "subject": "Enterprise pricing and demo",
+        "body": "Hello, we are interested in the Enterprise Analytics package for 200 users. Please share the annual pricing and arrange a product demo within 30 days."
+      }
+    },
+    {
+      "name": "budget_objection",
+      "method": "POST",
+      "path": "/api/v1/email/analyze",
+      "body": {
+        "email_id": "DEMO_EMAIL_002",
+        "customer_id": "DEMO_CUSTOMER_002",
+        "sender": "sarah@globex.com",
+        "subject": "Proposal is above budget",
+        "body": "Thank you for the proposal. The quoted price of $25,000 is above our annual budget. We may reconsider if implementation can be completed within 15 days."
+      }
+    },
+    {
+      "name": "competitor_comparison",
+      "method": "POST",
+      "path": "/api/v1/email/analyze",
+      "body": {
+        "email_id": "DEMO_EMAIL_003",
+        "customer_id": "DEMO_CUSTOMER_003",
+        "sender": "mike@northstar.io",
+        "subject": "Comparison with competitor",
+        "body": "We are evaluating your platform against CompetitorX. We require SSO integration, API access, and data retention for 7 years. Please explain your enterprise security features."
+      }
+    },
+    {
+      "name": "urgent_requirement",
+      "method": "POST",
+      "path": "/api/v1/email/analyze",
+      "body": {
+        "email_id": "DEMO_EMAIL_004",
+        "customer_id": "DEMO_CUSTOMER_004",
+        "sender": "priya@brightlabs.com",
+        "subject": "Urgent implementation requirement",
+        "body": "Our team needs an employee onboarding solution before December 31. We require email automation, CRM integration, and a dedicated support manager."
+      }
+    }
+  ],
+  "insights_summary": [
+    {
+      "name": "default_summary",
+      "method": "POST",
+      "path": "/api/v1/insights/summary",
+      "body": {
+        "max_insights": 10
+      }
+    },
+    {
+      "name": "maximum_summary",
+      "method": "POST",
+      "path": "/api/v1/insights/summary",
+      "body": {
+        "max_insights": 30
+      }
+    }
+  ],
+  "get_endpoints": [
+    {
+      "name": "running_status",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "name": "health_check",
+      "method": "GET",
+      "path": "/health"
+    },
+    {
+      "name": "recurring_insights",
+      "method": "GET",
+      "path": "/api/v1/insights"
+    }
+  ]
+}
